@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGO · Panel Institucional</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="PIS.css">
+
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo-link">
+                <div class="brand-container">
+                    <img src="https://admin.iemariacano.edu.co/utilidades/escudo.gif"
+                         alt="Escudo I.E. María Cano"
+                         class="institutional-logo">
+
+                    <div style="display: flex; flex-direction: column; margin-left: 12px;">
+                        <span class="brand-text">I.E. MARÍA CANO</span>
+                        <span style="font-family: 'DM Mono'; font-size: 0.7rem; color: var(--accent); font-weight: 500;">MAGO · PLATAFORMA</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="REGISTRO DE ASISTENCIA/REG.html" id="navRegistro">REGISTRO</a></li>
+                    <li><a href="PERMISOS/PAUTO.html">PERMISOS</a></li>
+                    <li id="navAdminItem" hidden><a href="ADMINISTRACION/ADMIN.html">ADMINISTRACIÓN</a></li>
+                    <li><a href="../SALIR/SALIR.HTML">SALIR</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero fade-up">
+        <div class="hero-content">
+            <span class="badge" id="heroBadge">📋 MAGO · Movilidad, Asistencia y Gestión Operativa</span>
+            <h1 id="heroTitle">Panel Institucional</h1>
+            <p id="heroSubtitle">Consulta las métricas de asistencia y permisos correspondientes a tu rol.</p>
+
+            <div class="hero-actions">
+                <a href="REGISTRO DE ASISTENCIA/REG.html" class="btn btn-primary" id="heroBtnRegistro">Registrar Asistencia</a>
+                <a href="PERMISOS/PAUTO.html" class="btn btn-outline">Gestionar Permisos</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="wrapper">
+        <div class="main-content">
+
+            <!-- ═══ DASHBOARD: MÉTRICAS PRINCIPALES SEGÚN ROL ═══ -->
+            <section class="dashboard-section fade-up">
+                <span class="section-label">// Panel de Indicadores — <span id="scopeLabel">Institucional</span></span>
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Tarjetas generadas por JS según el rol -->
+                </div>
+            </section>
+
+            <!-- ═══ DESGLOSES: FALTAS POR GRUPO / MATERIA / PROFESOR ═══ -->
+            <section class="breakdown-section fade-up" id="breakdownSection">
+                <div class="breakdown-grid" id="breakdownGrid">
+                    <!-- Bloques de ranking generados por JS -->
+                </div>
+            </section>
+
+            <!-- ═══ TOP 5 ESTUDIANTES CON MÁS FALTAS ═══ -->
+            <section class="form-card-like fade-up" id="top5Section">
+                <span class="section-label">// Top 5 Estudiantes con Más Faltas</span>
+                <div class="top5-table-wrapper">
+                    <table class="top5-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Estudiante</th>
+                                <th>Grupo</th>
+                                <th>Faltas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top5Body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="temas-section fade-up">
+                <span class="section-label">// Módulos del Sistema</span>
+                <div class="temas-grid">
+                    <article class="card icon-card" id="cardRegistro">
+                        <div>
+                            <div class="card-icon">📅</div>
+                            <h3>Registro de Asistencia</h3>
+                            <p>Registro diario por grupo, sesión y materia.</p>
+                        </div>
+                        <a href="REGISTRO DE ASISTENCIA/REG.html" class="card-link">Registrar →</a>
+                    </article>
+
+                    <article class="card icon-card">
+                        <div>
+                            <div class="card-icon">📋</div>
+                            <h3>Permisos Escolares</h3>
+                            <p>Autorización y seguimiento de solicitudes de salida.</p>
+                        </div>
+                        <a href="PERMISOS/PAUTO.html" class="card-link">Ver permisos →</a>
+                    </article>
+
+                    <article class="card icon-card" id="cardAdmin" hidden>
+                        <div>
+                            <div class="card-icon">🛠️</div>
+                            <h3>Administración</h3>
+                            <p>Ingreso de usuarios, roles, grupos y lugares de permiso.</p>
+                        </div>
+                        <a href="ADMINISTRACION/ADMIN.html" class="card-link">Administrar →</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="lmc-section fade-up">
+                <div class="recuadro-lmc-enhanced">
+                    <div class="lmc-header">
+                        <span class="lmc-badge">MAGO</span>
+                        <h3>Gestión de Permisos y Salidas Especiales</h3>
+                    </div>
+                    <p class="lmc-description">Autorice y consulte los permisos temporales o salidas anticipadas solicitadas por los estudiantes. El sistema registra la hora exacta y el directivo responsable.</p>
+                    <div class="lmc-actions">
+                        <a href="PERMISOS/PAUTO.html" class="btn btn-primary btn-small">Autorizar Permisos</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="sidebar">
+            <div class="aside-card">
+                <div class="aside-card__header">
+                    <h3>Tu Sesión</h3>
+                </div>
+                <div class="aside-card__content">
+                    <ul class="aside-list">
+                        <li>
+                            <strong>👤 NOMBRE</strong>
+                            <span id="sidebarNombre">—</span>
+                        </li>
+                        <li>
+                            <strong>🪪 DOCUMENTO</strong>
+                            <span id="sidebarUsuario">—</span>
+                        </li>
+                        <li>
+                            <strong>🏷️ ROL ACTIVO</strong>
+                            <span id="sidebarRol">—</span>
+                        </li>
+                        <li id="sidebarGrupoItem" hidden>
+                            <strong>🏫 GRUPO A CARGO</strong>
+                            <span id="sidebarGrupo">—</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="aside-card">
+                <div class="aside-card__header">
+                    <h3>Información Relevante</h3>
+                </div>
+                <div class="aside-card__content">
+                    <ul class="aside-list">
+                        <li>
+                            <strong>📊 INDICADORES</strong>
+                            <span>Desglose de faltas por grupo y materia arriba</span>
+                        </li>
+                        <li>
+                            <strong>ℹ️ AVISOS</strong>
+                            <span>Calendario Académico 2026</span>
+                        </li>
+                        <li>
+                            <strong>🌐 ACCESOS</strong>
+                            <span>Portal para acudientes y docentes</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="recuadro-img-enhanced">
+                <div class="img-placeholder">
+                    <img src="https://iemariacano.edu.co/wp-content/uploads/2020/02/Escudo.png"
+                         alt="Escudo I.E. María Cano"
+                         style="max-width: 120px; height: auto;">
+                    <p>I.E. María Cano</p>
+                    <small>Respeto · Progreso · Autonomía</small>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MAGO · Movilidad, Asistencia y Gestión Operativa</h4>
+                <p>© 2026 I.E. María Cano. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-section">
+                <p>📧 contacto@iemariacano.edu.co · 📞 +57 321 821 9948</p>
+                <p class="footer-small">Sistema desarrollado por estudiantes de Media Técnica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../MAGO-DATA.js"></script>
+    <script src="PIS.js"></script>
+</body>
+</html>

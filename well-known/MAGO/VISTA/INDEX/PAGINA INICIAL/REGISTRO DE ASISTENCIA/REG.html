@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGO · Registro de Asistencia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="REG.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <img 
+                    src="https://admin.iemariacano.edu.co/utilidades/escudo.gif" 
+                    alt="Escudo I.E. María Cano" 
+                    class="brand-logo"
+                    loading="eager"
+                >
+                <span class="brand-text">MAGO</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../PIS.html" class="active">INICIO</a></li> 
+                <li><a href="../PERMISOS/PAUTO.html">PERMISOS</a></li>
+                <li><a href="../../SALIR/SALIR.HTML">SALIR</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-module-simple">
+        <h1>Registro de <span class="text-accent">Asistencia</span></h1>
+    </div>
+
+    <div class="wrapper">
+        <main>
+            <div class="form-card">
+                <span class="section-label">📝 Nuevo registro de asistencia</span>
+
+                <!-- Barra superior: persona que ingresó -->
+                <div class="persona-bar" id="personaBar">
+                    <span>👤 Registrado por: <strong id="personaNombre">—</strong></span>
+                    <span class="persona-role" id="personaRolBadge">—</span>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="fechaClase" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📅 Fecha de la Clase</label>
+                        <input type="date" id="fechaClase">
+                    </div>
+                    <div>
+                        <label for="sesionClase" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">⏰ Sesión / Bloque Horario</label>
+                        <select id="sesionClase">
+                            <option value="Hora 1 (06:30 - 07:20)"> Hora 1 (06:30 - 07:20)</option>
+                            <option value="Hora 2 (07:20 - 08:20)"> Hora 2 (07:20 - 08:20)</option>
+                            <option value="Hora 3 (08:20 - 09:10)"> Hora 3 (08:20 - 09:10)</option>
+                            <option value="Hora 4 (09:40 - 10:30)"> Hora 4 (09:40 - 10:30)</option>
+                            <option value="Hora 5 (10:30 - 11:20)"> Hora 5 (10:30 - 11:20)</option>
+                            <option value="Hora 6 (11:20 - 12:10)"> Hora 6 (11:20 - 12:10)</option>
+                            <option value="Media Tecnica (01:00 - 05:00)"> Media Tecnica (01:00 - 05:00)</option>
+                            <option value="Sesión Especial">Sesión Especial / Extracurricular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="materia" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📖 Materia</label>
+                        <select id="materia" onchange="actualizarGruposPorMateria()">
+                            <option value="">🔽 Selecciona una materia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="grupo" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📚 Grupo</label>
+                        <select id="grupo" onchange="cargarEstudiantes()" disabled>
+                            <option value="">🔽 Primero selecciona una materia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="studentsSection" style="display: none;">
+                    <div class="group-info">
+                        <h3>
+                            📚 Grupo: <span id="currentGroup" style="color: var(--accent);"></span>
+                            <span style="margin-left: auto;">
+                                👤 Director: <span id="currentDirector" style="color: var(--accent);"></span>
+                            </span>
+                            <span style="margin-left: 1rem;">
+                                👥 <span class="student-count" id="studentCount">0</span> estudiantes
+                            </span>
+                        </h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="students-table-container">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Estudiante</th>
+                                    <th>Estado de Asistencia</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="signature-area">
+                        <span class="section-label">✍️ Firma del docente</span>
+                        <p class="hint-text" style="margin-bottom: 0.75rem;">Se inserta automáticamente la firma registrada en Administración para el usuario en sesión.</p>
+
+                        <div class="signature-display" id="signatureDisplay">
+                            <!-- Se llena en tiempo real con la firma real del usuario en sesión -->
+                        </div>
+                    </div>
+
+                    <button class="guardar-btn" onclick="guardarAsistencia()" id="btnGuardar">
+                        💾 Guardar registro de asistencia
+                    </button>
+
+                    <div id="mensaje" class="mensaje"></div>
+                </div>
+            </div>
+
+            <div class="form-card" id="correccionCard">
+                <span class="section-label">✏️ Corregir asistencia ya registrada</span>
+                <p class="hint-text" style="margin-bottom: 1rem;">Busca un registro ya guardado por fecha, sesión, materia y grupo, y corrige el estado de un estudiante.</p>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="corrFecha" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📅 Fecha de la Clase</label>
+                        <input type="date" id="corrFecha">
+                    </div>
+                    <div>
+                        <label for="corrSesion" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">⏰ Sesión / Bloque Horario</label>
+                        <select id="corrSesion">
+                            <option value="Hora 1 (06:30 - 07:20)"> Hora 1 (06:30 - 07:20)</option>
+                            <option value="Hora 2 (07:20 - 08:20)"> Hora 2 (07:20 - 08:20)</option>
+                            <option value="Hora 3 (08:20 - 09:10)"> Hora 3 (08:20 - 09:10)</option>
+                            <option value="Hora 4 (09:40 - 10:30)"> Hora 4 (09:40 - 10:30)</option>
+                            <option value="Hora 5 (10:30 - 11:20)"> Hora 5 (10:30 - 11:20)</option>
+                            <option value="Hora 6 (11:20 - 12:10)"> Hora 6 (11:20 - 12:10)</option>
+                            <option value="Media Tecnica (01:00 - 05:00)"> Media Tecnica (01:00 - 05:00)</option>
+                            <option value="Sesión Especial">Sesión Especial / Extracurricular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="corrMateria" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📖 Materia</label>
+                        <select id="corrMateria" onchange="actualizarCorreccionGrupos()">
+                            <option value="">🔽 Selecciona una materia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="corrGrupo" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">📚 Grupo</label>
+                        <select id="corrGrupo" disabled>
+                            <option value="">🔽 Primero selecciona una materia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="upload-btn" id="btnBuscarCorreccion" onclick="buscarRegistrosParaCorregir()">
+                    🔍 Buscar registro guardado
+                </button>
+
+                <div id="correccionResultado" style="margin-top: 1.5rem; display:none;">
+                    <div class="students-table-container">
+                        <table class="students-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Estudiante</th>
+                                    <th>Estado registrado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="correccionTableBody"></tbody>
+                        </table>
+                    </div>
+                    <button class="guardar-btn" onclick="guardarCorrecciones()" id="btnGuardarCorreccion" style="margin-top:1rem;">
+                        💾 Guardar correcciones
+                    </button>
+                    <div id="mensajeCorreccion" class="mensaje"></div>
+                </div>
+
+                <div id="correccionSinResultados" class="mensaje" style="display:none; margin-top:1rem; background: var(--surface2); color: var(--text-secondary);">
+                    No se encontró ningún registro guardado con esos filtros.
+                </div>
+            </div>
+
+            <div class="intro-section">
+                <span class="section-label">📊 Resumen del día</span>
+                <div class="intro-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalHoy">0</div>
+                        <div class="stat-label">Total registros</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="presentesHoy">0</div>
+                        <div class="stat-label">✅ Asistieron</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="ausentesHoy">0</div>
+                        <div class="stat-label">❌ Faltaron</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="tardanzasHoy">0</div>
+                        <div class="stat-label">⏰ Llegada tarde</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside>
+            <div class="summary-box">
+                <h3>📌 Instrucciones</h3>
+                <ul class="items" style="margin-top: 0.5rem;">
+                    <li>1️⃣ Indicar la Fecha y Sesión correspondiente</li>
+                    <li>2️⃣ Seleccionar la Materia</li>
+                    <li>3️⃣ Seleccionar el Grupo a reportar</li>
+                    <li>4️⃣ Registrar la asistencia del alumnado</li>
+                    <li>5️⃣ Firmar y guardar el reporte</li>
+                </ul>
+            </div>
+
+            <div class="summary-box">
+                <h3>📊 Datos del Sistema</h3>
+                <ul class="items" style="margin-top: 0.5rem;">
+                    <li>📚 <span id="statGrupos">0</span> Grupos (6° a 11°)</li>
+                    <li>👨‍🏫 <span id="statDirectores">0</span> Directores de grupo asignados</li>
+                    <li>👥 <span id="statEstudiantes">0</span> Estudiantes registrados</li>
+                    <li>👩‍🏫 Acceso: Administrador, Profesor, Director de Grupo y Coordinador</li>
+                    <li>🔐 Permisos jerárquicos</li>
+                </ul>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">❌ Estudiantes Ausentes (Hoy)</div>
+                <div id="ausentesList" class="ausentes-list">
+                    <p class="muted">No hay ausentes registrados hoy</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p>MAGO · Movilidad, Asistencia y Gestión Operativa</p>
+        <p><span id="statGruposFooter">0</span> grupos · <span id="statDirectoresFooter">0</span> directores asignados · <span id="statEstudiantesFooter">0</span> estudiantes registrados · Firma digital</p>
+    </footer>
+
+    <script src="../../MAGO-DATA.js"></script>
+    <script src="REG.js"></script>
+</body>
+</html>

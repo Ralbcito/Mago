@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGO · Administración</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ADMIN.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="../PIS.html" class="nav-brand">
+                <img src="https://admin.iemariacano.edu.co/utilidades/escudo.gif" alt="Escudo I.E. María Cano" class="brand-logo">
+                <span class="brand-text">MAGO</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="../PIS.html">INICIO</a></li>
+                <li><a href="../REGISTRO DE ASISTENCIA/REG.html">REGISTRO</a></li>
+                <li><a href="../PERMISOS/PAUTO.html">PERMISOS</a></li>
+                <li><a href="#" class="active">ADMINISTRACIÓN</a></li>
+                <li><a href="../../SALIR/SALIR.HTML">SALIR</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-module-simple">
+        <h1>Administración de <span class="text-accent">Usuarios y Configuración</span></h1>
+        <p>Ingresa usuarios, asigna roles y grupos, y administra los lugares de permiso disponibles.</p>
+        <div class="persona-bar" id="personaBar">
+            <span>🛠️ Administrando como: <strong id="personaNombre">—</strong></span>
+            <span class="persona-role">Administrador</span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <main>
+            <!-- ═══ BUSCAR USUARIOS ═══ -->
+            <div class="form-card">
+                <span class="section-label">🔍 Buscar usuarios</span>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="filtroRol">Rol</label>
+                        <select id="filtroRol">
+                            <option value="">Todos los roles</option>
+                            <option value="estudiante">Estudiante</option>
+                            <option value="acudiente">Acudiente / Padre de Familia</option>
+                            <option value="profesor">Profesor</option>
+                            <option value="director">Director de Grupo</option>
+                            <option value="coordinador">Coordinador</option>
+                            <option value="rector">Rector</option>
+                            <option value="administrador">Administrador</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filtroDocumento">Documento</label>
+                        <input type="text" id="filtroDocumento" placeholder="Ej: 71234999" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="filtroNombre">Nombre o apellido</label>
+                        <input type="text" id="filtroNombre" placeholder="Ej: Pérez">
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                        <button type="button" class="guardar-btn" id="btnAgregarUsuario" style="margin-bottom: 1rem;">➕ Agregar nuevo usuario</button>
+                    </div>
+                </div>
+
+                <div id="avisoDocumentoExistente" class="mensaje" hidden></div>
+            </div>
+
+            <!-- ═══ TABLA: USUARIOS REGISTRADOS ═══ -->
+            <div class="form-card no-padding">
+                <div class="card-header-table">
+                    <div>
+                        <h3>Usuarios Registrados</h3>
+                        <p class="subtitle" id="subtituloResultados">Todos los usuarios de prueba disponibles para iniciar sesión</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Nombre</th>
+                                <th>Rol(es)</th>
+                                <th>Grupo</th>
+                                <th>Firma</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios"></tbody>
+                    </table>
+                </div>
+                <div class="paginacion" id="paginacionUsuarios"></div>
+            </div>
+
+            <!-- ═══ FORMULARIO: INGRESAR / EDITAR USUARIO ═══ -->
+            <div class="form-card" id="formularioUsuarioWrapper" hidden>
+                <span class="section-label" id="formTitulo">📝 Ingresar nuevo usuario</span>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="campoNombre">Nombre completo</label>
+                        <input type="text" id="campoNombre" placeholder="Ej: Ana Gómez Ramírez">
+                    </div>
+                    <div>
+                        <label for="campoDocumento">Documento</label>
+                        <input type="text" id="campoDocumento" placeholder="Ej: 71234999" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label>Roles asignados</label>
+                    <div class="checkbox-grid" id="listaRolesCheckbox"></div>
+                    <p class="hint-text">Un usuario puede tener más de un rol (ej. Profesor y Director de Grupo); al iniciar sesión elige con cuál entra.</p>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="campoPassword">Contraseña</label>
+                        <input type="text" id="campoPassword" placeholder="Mínimo 4 caracteres">
+                    </div>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div id="grupoWrapper" hidden>
+                        <label id="grupoLabel" for="campoGrupo">Grado / Grupo</label>
+                        <select id="campoGrupo">
+                            <option value="">Selecciona un grupo...</option>
+                        </select>
+                    </div>
+                    <div id="acudienteWrapper" hidden>
+                        <label for="campoAcudienteBusqueda">Acudiente asignado *</label>
+                        <div class="combo-wrapper">
+                            <input type="text" id="campoAcudienteBusqueda" placeholder="Escribe el nombre o documento..." autocomplete="off">
+                            <input type="hidden" id="campoAcudiente">
+                            <div class="combo-dropdown" id="listaAcudienteDropdown" hidden></div>
+                        </div>
+                        <p class="hint-text">Obligatorio. Si el acudiente todavía no existe, créalo primero como usuario con rol Acudiente.</p>
+                    </div>
+                </div>
+
+                <!-- Grupos a cargo (solo Coordinador — puede tener varios) -->
+                <div id="gruposMultiWrapper" hidden style="margin-bottom: 1rem;">
+                    <label>Grupos a cargo</label>
+                    <div class="checkbox-grid" id="listaGruposCheckbox"></div>
+                    <p class="hint-text">Selecciona los grupos que este coordinador supervisa.</p>
+                </div>
+
+                <!-- Materias que dicta (solo Profesor — puede tener varias) -->
+                <div id="materiasMultiWrapper" hidden style="margin-bottom: 1rem;">
+                    <label>Materias que dicta</label>
+                    <div class="checkbox-grid" id="listaMateriasCheckbox"></div>
+                    <p class="hint-text">Selecciona las materias que este profesor dicta.</p>
+                </div>
+
+                <!-- Firma (solo para roles que autorizan permisos) -->
+                <div id="firmaWrapper" hidden>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.3rem;">
+                        ✍️ Firma registrada (se usará al aprobar permisos)
+                    </label>
+                    <div class="signature-pad-wrapper">
+                        <canvas id="firmaCanvas" width="400" height="120"></canvas>
+                        <button type="button" class="btn-secondary" id="btnLimpiarFirma">🗑️ Limpiar</button>
+                    </div>
+                    <p class="hint-text">Si la dejas en blanco, se usará el nombre como firma de respaldo.</p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="btnCancelarEdicion" hidden>Cancelar edición</button>
+                    <button type="button" class="guardar-btn" id="btnGuardarUsuario">💾 Guardar Usuario</button>
+                </div>
+
+                <div id="mensajeUsuario" class="mensaje"></div>
+            </div>
+
+            <!-- ═══ RELACIÓN: MATERIA → GRUPOS QUE LA VEN ═══ -->
+            <div class="form-card">
+                <span class="section-label">📚 Materia → Grupos que la ven</span>
+                <p class="hint-text" style="margin-bottom: 1rem;">
+                    Define en qué grupos se dicta cada materia. Esto es lo que usa Registro de Asistencia
+                    para ofrecer el grupo correcto una vez elegida la materia.
+                </p>
+
+                <div class="grid-2-cols">
+                    <div>
+                        <label for="selectMateriaGrupos">Materia</label>
+                        <select id="selectMateriaGrupos">
+                            <option value="">Selecciona una materia...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="materiaGruposWrapper" hidden>
+                    <label>Grupos donde se dicta</label>
+                    <div class="checkbox-grid" id="listaMateriaGruposCheckbox"></div>
+                    <div class="form-actions">
+                        <button type="button" class="guardar-btn" id="btnGuardarMateriaGrupos">💾 Guardar asignación</button>
+                    </div>
+                </div>
+
+                <div id="mensajeMateriaGrupos" class="mensaje"></div>
+
+                <ul class="mini-list" id="resumenMateriaGrupos" style="max-height: none; margin-top: 1rem;"></ul>
+            </div>
+        </main>
+
+        <aside>
+            <!-- ═══ GESTIÓN DE GRUPOS ═══ -->
+            <div class="summary-box">
+                <h3>📚 Grados / Grupos</h3>
+                <div class="mini-form">
+                    <input type="text" id="nuevoGrupoCodigo" placeholder="Ej: 12°1">
+                    <button type="button" id="btnAgregarGrupo" class="btn-secondary">Agregar</button>
+                </div>
+                <ul class="mini-list" id="listaGrupos"></ul>
+            </div>
+
+            <!-- ═══ GESTIÓN DE LUGARES DE PERMISO ═══ -->
+            <div class="summary-box">
+                <h3>📍 Lugares de Permiso</h3>
+                <div class="mini-form">
+                    <input type="text" id="nuevoLugar" placeholder="Ej: Biblioteca">
+                    <button type="button" id="btnAgregarLugar" class="btn-secondary">Agregar</button>
+                </div>
+                <ul class="mini-list" id="listaLugares"></ul>
+            </div>
+
+            <!-- ═══ GESTIÓN DE MATERIAS ═══ -->
+            <div class="summary-box">
+                <h3>📖 Materias</h3>
+                <div class="mini-form">
+                    <input type="text" id="nuevaMateria" placeholder="Ej: Biología">
+                    <button type="button" id="btnAgregarMateria" class="btn-secondary">Agregar</button>
+                </div>
+                <ul class="mini-list" id="listaMaterias"></ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p>MAGO · Movilidad, Asistencia y Gestión Operativa</p>
+        <p>Datos de prueba almacenados localmente — sin conexión a base de datos todavía</p>
+    </footer>
+
+    <script src="../../MAGO-DATA.js"></script>
+    <script src="ADMIN.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGO · Portal de Acudientes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="PIA.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo-link">
+                <div class="brand-container">
+                    <img src="https://admin.iemariacano.edu.co/utilidades/escudo.gif"
+                         alt="Escudo I.E. María Cano"
+                         class="institutional-logo">
+
+                    <div style="display: flex; flex-direction: column; margin-left: 12px;">
+                        <span class="brand-text">I.E. MARÍA CANO</span>
+                        <span style="font-family: 'DM Mono'; font-size: 0.7rem; color: var(--accent);">MAGO · PORTAL ACUDIENTES</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#" class="active">INICIO</a></li>
+                    <li><a href="../SALIR/SALIR.HTML">SALIR</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">👪 MAGO · Portal para Acudientes</span>
+            <h1 id="heroTitle">Seguimiento de sus Acudidos</h1>
+            <p>Consulte el estado de las solicitudes de permiso de sus estudiantes a cargo.</p>
+            <div class="hero-actions">
+                <a href="#asistencia" class="btn btn-primary">Ver Totales de Asistencia</a>
+                <a href="#permisos" class="btn btn-primary">Ver Historial de Permisos</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="wrapper">
+        <div class="main-content">
+
+            <section class="intro-section fade-up">
+                <span class="section-label">// Estado de sus Acudidos</span>
+                <div class="intro-grid">
+                    <div class="intro-text">
+                        <h2>Bienvenido, <span id="nombreAcudiente">—</span></h2>
+                        <p>Aquí puede consultar la información de los estudiantes que tiene a cargo dentro del sistema MAGO.</p>
+                        <ul class="feature-list">
+                            <li>Datos del estudiante a cargo registrados en Administración</li>
+                            <li>Historial real de solicitudes de permiso de cada estudiante</li>
+                        </ul>
+                    </div>
+                    <div class="intro-highlight">
+                        <div class="code-block">
+                            <span class="code-line">> Acudiente: <span id="codeAcudienteNombre">—</span></span>
+                            <span class="code-line">> Documento: <span id="codeAcudienteDoc">—</span></span>
+                            <span class="code-line">> Rol: Acudiente</span>
+                        </div>
+                        <div class="summary-box">
+                            <h4>📊 Resumen</h4>
+                            <div class="summary-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="statEstudiantes">0</span>
+                                    <span class="stat-label">Estudiantes a cargo</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="statPendientes">0</span>
+                                    <span class="stat-label">Permisos pendientes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section fade-up" id="asistencia">
+                <span class="section-label">// Asistencia de sus Acudidos</span>
+                <h2 style="margin-bottom: 1rem;">Totales de Asistencia por Estudiante</h2>
+                <div class="intro-grid" id="totalesAsistenciaGrid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                    <p style="color: var(--muted);">Cargando...</p>
+                </div>
+            </section>
+
+            <section class="intro-section fade-up" id="permisos">
+                <span class="section-label">// Historial de Permisos de sus Acudidos</span>
+                <h2 style="margin-bottom: 1rem;">Solicitudes Registradas</h2>
+                <div class="table-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Fecha</th>
+                                <th>Destino</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialPermisosBody">
+                            <tr><td colspan="5" style="text-align:center; color: var(--muted); padding: 1rem;">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <aside class="sidebar">
+            <div class="aside-card">
+                <div class="aside-card__header">
+                    <h3>Estudiantes a Cargo</h3>
+                </div>
+                <div class="aside-card__content">
+                    <ul class="aside-list" id="listaEstudiantesSidebar">
+                        <li><span style="color: var(--muted);">Cargando...</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="aside-card">
+                <div class="aside-card__header">
+                    <h3>Avisos Institucionales</h3>
+                </div>
+                <div class="aside-card__content">
+                    <ul class="aside-list">
+                        <li><strong>📅 CALENDARIO</strong><span>Calendario Académico 2026</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="recuadro-img-enhanced">
+                <div class="img-placeholder">
+                    <img src="https://iemariacano.edu.co/wp-content/uploads/2020/02/Escudo.png"
+                         alt="Escudo I.E. María Cano"
+                         style="max-width: 100%; height: auto;">
+                    <p>I.E. María Cano</p>
+                    <small>Comunidad y Familia Unida</small>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MAGO · Portal Institucional del Acudiente</h4>
+                <p>© 2026 I.E. María Cano. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-section">
+                <p>📧 contacto@iemariacano.edu.co · 📞 +57 321 821 9948</p>
+                <p class="footer-small">Soporte técnico para acudientes disponible en horario lectivo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../MAGO-DATA.js"></script>
+    <script>
+        async function iniciar() {
+            await window.MagoData.listo;
+
+            /* ══════════════════════════════════════════════════════════
+               GUARDIA DE SESIÓN — solo Acudiente
+            ══════════════════════════════════════════════════════════ */
+            const usuarioSesion = window.MagoData.getUsuarioActual();
+            const rolActivo = window.MagoData.getRolActivo();
+
+            if (!usuarioSesion || !rolActivo) {
+                window.location.href = '../INDEX.html';
+                return;
+            }
+            if (rolActivo !== 'acudiente') {
+                const destinoPorRol = {
+                    estudiante: 'PIE.html', profesor: 'PIS.html', director: 'PIS.html',
+                    coordinador: 'PIS.html', rector: 'PIS.html', administrador: 'PIS.html'
+                };
+                window.location.href = destinoPorRol[rolActivo] || 'PIS.html';
+                return;
+            }
+
+            const usuarioActivo = usuarioSesion.documento;
+            const nombreActivo = usuarioSesion.nombre || 'Acudiente';
+
+            document.getElementById('nombreAcudiente').textContent = nombreActivo;
+            document.getElementById('codeAcudienteNombre').textContent = nombreActivo;
+            document.getElementById('codeAcudienteDoc').textContent = usuarioActivo || '—';
+
+            // Fix #2: estudiantes reales a cargo de este acudiente, tal como
+            // los entrega la API (ya filtrados en el servidor por
+            // acudiente_documento — puede haber más de uno).
+            let misEstudiantes = [];
+            try {
+                misEstudiantes = await window.MagoData.getMisEstudiantes();
+            } catch (err) {
+                document.getElementById('listaEstudiantesSidebar').innerHTML =
+                    `<li><span style="color: var(--danger);">Error al cargar los estudiantes a cargo: ${err.message}</span></li>`;
+            }
+
+            document.getElementById('statEstudiantes').textContent = misEstudiantes.length;
+
+            // Lista de estudiantes a cargo (sidebar)
+            const listaSidebar = document.getElementById('listaEstudiantesSidebar');
+            if (misEstudiantes.length === 0) {
+                listaSidebar.innerHTML = '<li><span style="color: var(--muted);">No tiene estudiantes asignados todavía.</span></li>';
+            } else {
+                listaSidebar.innerHTML = misEstudiantes.map(e => `
+                    <li>
+                        <strong>${e.nombre.toUpperCase()}</strong>
+                        <span>Grado: ${e.grupo || 'Sin grado asignado'} · Doc. ${e.documento}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Fix #2: UN SOLO TOTAL de asistencias/faltas/tardanzas por cada
+            // estudiante a cargo, obtenido de getTotalesEstudiante(documento).
+            const totalesGrid = document.getElementById('totalesAsistenciaGrid');
+            if (misEstudiantes.length === 0) {
+                totalesGrid.innerHTML = '<p style="color: var(--muted);">No tiene estudiantes asignados todavía.</p>';
+            } else {
+                try {
+                    const bloques = await Promise.all(misEstudiantes.map(async (e) => {
+                        try {
+                            const [totales, semana] = await Promise.all([
+                                window.MagoData.getTotalesEstudiante(e.documento),
+                                window.MagoData.getHistorialSemanalEstudiante(e.documento).catch(() => [])
+                            ]);
+                            const filasSemana = semana.length === 0
+                                ? `<tr><td colspan="4" style="text-align:center; color: var(--muted); padding: 0.5rem;">Sin registros esta semana.</td></tr>`
+                                : semana.map(r => `
+                                    <tr>
+                                        <td>${r.fecha} · ${String(r.hora).slice(0, 5)}</td>
+                                        <td>${r.materia}</td>
+                                        <td>${r.estado}</td>
+                                        <td>${r.docente}</td>
+                                    </tr>
+                                `).join('');
+                            return `
+                                <div class="summary-box">
+                                    <h4>${e.nombre}</h4>
+                                    <p style="color: #cfcfcf; font-size: 0.78rem; margin-bottom: 0.75rem;">Grado: ${e.grupo || 'Sin grado asignado'} · Doc. ${e.documento}</p>
+                                    <div class="summary-stats" style="flex-wrap: wrap; gap: 1rem;">
+                                        <div class="stat">
+                                            <span class="stat-value">${totales.asistencias}</span>
+                                            <span class="stat-label">Asistencias</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">${totales.faltas}</span>
+                                            <span class="stat-label">Faltas</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">${totales.tardanzas}</span>
+                                            <span class="stat-label">Llegadas tarde</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">${totales.excusas}</span>
+                                            <span class="stat-label">Con excusa</span>
+                                        </div>
+                                    </div>
+                                    <p style="color: #cfcfcf; font-size: 0.75rem; margin: 0.9rem 0 0.4rem;">Detalle de esta semana (lunes a hoy):</p>
+                                    <div class="table-scroll">
+                                        <table class="history-table" style="font-size: 0.8rem;">
+                                            <thead>
+                                                <tr><th>Fecha · Hora</th><th>Materia</th><th>Estado</th><th>Docente</th></tr>
+                                            </thead>
+                                            <tbody>${filasSemana}</tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            `;
+                        } catch (err) {
+                            return `
+                                <div class="summary-box">
+                                    <h4>${e.nombre}</h4>
+                                    <p style="color: #ff8a80; font-size: 0.85rem;">No se pudieron cargar sus totales de asistencia: ${err.message}</p>
+                                </div>
+                            `;
+                        }
+                    }));
+                    totalesGrid.innerHTML = bloques.join('');
+                } catch (err) {
+                    totalesGrid.innerHTML = `<p style="color: var(--danger);">No se pudieron cargar los totales de asistencia: ${err.message}</p>`;
+                }
+            }
+
+            // Fix #2 (historial): ya no se filtra un arreglo local en
+            // localStorage — se usa el historial que la API arma en el
+            // servidor para todos los estudiantes a cargo del acudiente.
+            let requests = [];
+            try {
+                requests = await window.MagoData.getHistorialPermisos();
+            } catch (err) {
+                document.getElementById('historialPermisosBody').innerHTML =
+                    `<tr><td colspan="5" style="text-align:center; color: var(--danger); padding: 1rem;">Error al cargar el historial: ${err.message}</td></tr>`;
+                return;
+            }
+
+            document.getElementById('statPendientes').textContent =
+                requests.filter(r => r.estado === 'pendiente').length;
+
+            const historialBody = document.getElementById('historialPermisosBody');
+            if (misEstudiantes.length === 0) {
+                historialBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color: var(--muted); padding: 1rem;">No tiene estudiantes asignados todavía.</td></tr>';
+            } else if (requests.length === 0) {
+                historialBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color: var(--muted); padding: 1rem;">Sus estudiantes a cargo aún no tienen solicitudes registradas.</td></tr>';
+            } else {
+                const etiquetaEstado = { aprobado: 'approved', rechazado: 'rejected', pendiente: 'pending' };
+                historialBody.innerHTML = requests.map(r => `
+                    <tr>
+                        <td>${r.estudiante_nombre || r.estudiante_documento}</td>
+                        <td>${r.fecha_solicitud || ''}</td>
+                        <td>${r.lugar || ''}</td>
+                        <td>${r.hora_solicitud || ''}</td>
+                        <td><span class="status-pill ${etiquetaEstado[r.estado] || ''}">${(r.estado || '').charAt(0).toUpperCase() + (r.estado || '').slice(1)}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            iniciar();
+        });
+    </script>
+</body>
+</html>

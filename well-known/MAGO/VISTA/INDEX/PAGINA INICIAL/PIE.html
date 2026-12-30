@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGO · Portal del Estudiante</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="PIE.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo-link" style="text-decoration:none; color:inherit;">
+                <div class="brand-container">
+                    <img src="https://admin.iemariacano.edu.co/utilidades/escudo.gif" alt="Escudo" class="institutional-logo">
+                    <div>
+                        <span class="brand-text">I.E. MARÍA CANO</span>
+                        <div style="font-family: 'DM Mono'; font-size: 0.7rem; color: var(--accent);">PORTAL ESTUDIANTIL · MAGO</div>
+                    </div>
+                </div>
+            </a>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#" class="active">INICIO</a></li>
+                    <li><a href="#resumenAsistencia">MI ASISTENCIA</a></li>
+                    <li><a href="PERMISOS/PSOL.html">PERMISOS</a></li>
+                    <li><a href="../SALIR/SALIR.HTML">SALIR</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">🎓 Panel del Estudiante</span>
+            <h1 id="greeting">Hola, Estudiante</h1>
+            <p>Consulta tus asistencias, estado de permisos y código de acceso institucional.</p>
+        </div>
+        <div>
+            <a href="PERMISOS/PSOL.html" class="btn btn-primary" id="btnQuickPermit">+ Solicitar Permiso</a>
+        </div>
+    </section>
+
+    <main class="wrapper">
+        <div class="main-content">
+            
+        <!-- Resumen de Permisos (datos reales de Solicitud de Permisos) -->
+            <section>
+                <span class="section-label">// Resumen de Permisos</span>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: var(--accent-success);" id="metricAprobados">0</div>
+                        <div class="metric-label">Permisos Aprobados</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricPendientes">0</div>
+                        <div class="metric-label">Solicitudes Pendientes</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen de Asistencia (datos reales de Registro de Asistencia) -->
+            <section id="resumenAsistencia">
+                <span class="section-label">// Resumen de Asistencia</span>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: var(--accent-success);" id="metricAsistencias">0</div>
+                        <div class="metric-label">Asistencias</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" style="color: var(--accent-danger, #e63946);" id="metricFaltas">0</div>
+                        <div class="metric-label">Faltas</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricTarde">0</div>
+                        <div class="metric-label">Llegadas Tarde</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card-box">
+                <span class="section-label">// Trámites Frecuentes</span>
+                <h3>Gestión Rápida de Movilidad</h3>
+                <div class="actions-grid">
+                    <a href="PERMISOS/PSOL.html" class="action-card">
+                        <span class="action-icon">📝</span>
+                        <div>
+                            <strong>Crear Solicitud</strong>
+                            <p style="font-size:0.8rem; color: var(--muted);">Salida anticipada o permiso especial</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="card-box">
+                <span class="section-label">// Estado de Solicitudes</span>
+                <h3>Últimas Salidas / Permisos Registrados</h3>
+                <div class="table-scroll">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Destino</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialPermisosBody">
+                            <tr><td colspan="4" style="text-align:center; color: var(--muted);">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="sidebar">
+
+            <div class="student-profile-card">
+                <div class="avatar">👨‍🎓</div>
+                <h3 style="font-size: 1.2rem;" id="perfilNombre">—</h3>
+                <p style="font-family: 'DM Mono'; font-size: 0.85rem; color: var(--accent);" id="perfilGradoDoc">—</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.8rem; color: var(--muted);">Media Técnica en Desarrollo de Software</p>
+            </div>
+
+            <div class="aside-card">
+                <div class="aside-card-header">
+                    <h3>Carné Digital MAGO</h3>
+                </div>
+                <div class="aside-card-body" style="text-align: center;">
+                    <img id="qrCarnet" src="" alt="QR Acceso" style="border-radius: 8px;">
+                    <p style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">Escanea en el punto de acceso al ingresar/salir.</p>
+                </div>
+            </div>
+
+            <div class="aside-card">
+                <div class="aside-card-header">
+                    <h3>Acudiente Asignado</h3>
+                </div>
+                <div class="aside-card-body" style="font-size: 0.85rem;" id="acudienteBody">
+                    <p style="color: var(--muted);">Sin acudiente asignado.</p>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4 style="color: var(--text);">MAGO · Movilidad, Asistencia y Gestión Operativa</h4>
+                <p>© 2026 I.E. María Cano. Todos los derechos reservados.</p>
+            </div>
+            <div>
+                <p>Soporte Institucional: soporte@iemariacano.edu.co</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../MAGO-DATA.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.MagoData.listo;
+
+            /* ══════════════════════════════════════════════════════
+               GUARDIA DE SESIÓN — solo Estudiante
+            ══════════════════════════════════════════════════════ */
+            const usuarioRegistrado = window.MagoData.getUsuarioActual();
+            const rolActivo = window.MagoData.getRolActivo();
+            const usuarioActivo = usuarioRegistrado ? usuarioRegistrado.documento : null;
+
+            if (!usuarioRegistrado || !rolActivo) {
+                window.location.href = '../INDEX.html';
+                return;
+            }
+            if (rolActivo !== 'estudiante') {
+                const destinoPorRol = {
+                    acudiente: 'PIA.html', profesor: 'PIS.html', director: 'PIS.html',
+                    coordinador: 'PIS.html', rector: 'PIS.html', administrador: 'PIS.html'
+                };
+                window.location.href = destinoPorRol[rolActivo] || 'PIS.html';
+                return;
+            }
+
+            const nombreActivo = usuarioRegistrado.nombre || 'Estudiante';
+            const gradoActivo = usuarioRegistrado.grupo || 'Sin grado asignado';
+
+            // 1. Personalización de Saludo dinámico según la hora
+            const greetingEl = document.getElementById('greeting');
+            const hour = new Date().getHours();
+            const primerNombre = nombreActivo.split(' ')[0];
+            let greetingText = `Hola, ${primerNombre}`;
+
+            if (hour < 12) greetingText = `¡Buenos días, ${primerNombre}!`;
+            else if (hour < 18) greetingText = `¡Buenas tardes, ${primerNombre}!`;
+            else greetingText = `¡Buenas noches, ${primerNombre}!`;
+
+            if (greetingEl) greetingEl.textContent = greetingText;
+
+            // 2. Control de Enlace Activo en Navbar
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            const currentPath = window.location.pathname.split('/').pop();
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 3. Acción rápida: Solicitud de permiso
+            const btnQuickPermit = document.getElementById('btnQuickPermit');
+            if (btnQuickPermit) {
+                btnQuickPermit.addEventListener('click', () => {
+                    window.location.href = 'PERMISOS/PSOL.html';
+                });
+            }
+
+            // 4. Perfil real del estudiante en sesión
+            document.getElementById('perfilNombre').textContent = nombreActivo;
+            document.getElementById('perfilGradoDoc').textContent = `Grado ${gradoActivo} · T.I. ${usuarioActivo || '—'}`;
+            document.getElementById('qrCarnet').src =
+                `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=EST-${encodeURIComponent(usuarioActivo || '')}`;
+
+            // 5. Acudiente real asignado (Administración)
+            const acudienteBody = document.getElementById('acudienteBody');
+            const acudiente = (usuarioRegistrado && usuarioRegistrado.acudienteDocumento && window.MagoData)
+                ? window.MagoData.findUsuario(usuarioRegistrado.acudienteDocumento)
+                : null;
+            if (acudiente) {
+                acudienteBody.innerHTML = `
+                    <strong>${acudiente.nombre}</strong>
+                    <p style="color: var(--muted); font-family: 'DM Mono'; font-size: 0.8rem;">Doc. ${acudiente.documento}</p>
+                `;
+            } else {
+                acudienteBody.innerHTML = '<p style="color: var(--muted);">Sin acudiente asignado.</p>';
+            }
+
+            // 6. Permisos reales del estudiante en sesión (API real)
+            const historialBody = document.getElementById('historialPermisosBody');
+            try {
+                const requests = await window.MagoData.getHistorialPermisos();
+
+                document.getElementById('metricAprobados').textContent =
+                    requests.filter(r => r.estado === 'aprobado').length;
+                document.getElementById('metricPendientes').textContent =
+                    requests.filter(r => r.estado === 'pendiente').length;
+
+                if (requests.length === 0) {
+                    historialBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: var(--muted);">Aún no tienes solicitudes registradas.</td></tr>';
+                } else {
+                    const etiquetaEstado = { aprobado: 'approved', rechazado: 'rejected', pendiente: 'pending' };
+                    historialBody.innerHTML = requests.map(r => `
+                        <tr>
+                            <td>${r.fecha_solicitud}</td>
+                            <td>${r.lugar}</td>
+                            <td>${r.hora_solicitud}</td>
+                            <td><span class="status-pill ${etiquetaEstado[r.estado] || ''}">${(r.estado || '').charAt(0).toUpperCase() + (r.estado || '').slice(1)}</span></td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (err) {
+                historialBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--muted);">${err.message}</td></tr>`;
+            }
+
+            // 7. Totales reales de asistencia del estudiante en sesión
+            try {
+                const totales = await window.MagoData.getTotalesEstudiante(usuarioActivo);
+                document.getElementById('metricAsistencias').textContent = totales.asistencias;
+                document.getElementById('metricFaltas').textContent = totales.faltas;
+                document.getElementById('metricTarde').textContent = totales.tardanzas;
+            } catch (err) {
+                document.getElementById('metricAsistencias').textContent = '—';
+                document.getElementById('metricFaltas').textContent = '—';
+                document.getElementById('metricTarde').textContent = '—';
+            }
+        });
+    </script>
+</body>
+</html>

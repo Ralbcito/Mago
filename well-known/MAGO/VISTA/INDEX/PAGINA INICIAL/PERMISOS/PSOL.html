@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAGO · Solicitud de Permiso</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="PSOL.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../PIE.html" class="nav-brand">
+        <img src="https://admin.iemariacano.edu.co/utilidades/escudo.gif" alt="Escudo I.E. María Cano" class="brand-logo">
+        <span class="brand-text">MAGO · Permisos</span>
+      </a>
+      <ul class="nav-list">
+        <li><a href="../PIE.html">Inicio</a></li>
+        <li><a href="#" class="active">Solicitar Permiso</a></li>
+        <li><a href="#historial">Mis Solicitudes</a></li>
+        <li><a href="../../SALIR/SALIR.HTML">Salir</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Formulario Centralizado -->
+  <div class="wrapper-student">
+    <div class="form-card">
+      <span class="section-label">Módulo de Permisos · Estudiante</span>
+      <h2 style="margin-bottom: 0.5rem;">Solicitar Permiso de Salida</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+        Diligencia el destino y a quién va dirigida la solicitud. La hora y tus datos se registran automáticamente.
+      </p>
+
+      <!-- Barra superior: nombre del estudiante que solicita -->
+      <div class="persona-bar" id="personaBar">
+        <span>👤 Estudiante: <strong id="personaNombre">—</strong></span>
+        <span class="persona-role">Estudiante</span>
+      </div>
+
+      <form id="permissionForm">
+        <!-- Hora Automática -->
+        <div class="filter-group" style="margin-bottom: 1.25rem;">
+          <label>Hora de Solicitud (Automática)</label>
+          <div class="auto-time-box">
+            <span style="color: var(--accent); font-size: 1.1rem;">⏱</span>
+            <span id="autoTimestamp" class="font-mono font-bold">--:--</span>
+            <span class="badge status-excusa">Auto-generado</span>
+          </div>
+        </div>
+
+        <!-- Lugar de Destino -->
+        <div class="filter-group" style="margin-bottom: 1.25rem;">
+          <label for="destination">Lugar de Destino *</label>
+          <select id="destination" required>
+            <option value="" disabled selected>Selecciona un lugar...</option>
+          </select>
+        </div>
+
+        <!-- Solicitado a -->
+        <div class="filter-group" style="margin-bottom: 1.75rem;">
+          <label for="targetPerson">Solicitado a *</label>
+          <select id="targetPerson" required>
+            <option value="" disabled selected>Selecciona a quién se lo solicitas...</option>
+          </select>
+        </div>
+
+        <!-- Enviar -->
+        <button type="submit" class="btn-primary">
+          Enviar Solicitud
+        </button>
+      </form>
+    </div>
+
+    <!-- Historial de solicitudes del estudiante -->
+    <div class="form-card" id="historial">
+      <span class="section-label">Historial</span>
+      <h2 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Mis Solicitudes</h2>
+      <div class="history-table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Destino</th>
+              <th>Solicitado a</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="historialBody">
+            <tr><td colspan="4" class="muted">Aún no tienes solicitudes registradas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../MAGO-DATA.js"></script>
+  <script src="PSOL.js"></script>
+</body>
+</html>
